@@ -2,3 +2,4 @@ pandas
 yfinance
 Flask
 pytest
+pytest-cov   # optional: coverage report (python -m pytest --cov=.)

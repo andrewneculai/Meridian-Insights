@@ -1,58 +1,55 @@
-MERIDIAN INSIGHTS - CS 350 - SPRINT 2 (presentation layer)
-===========================================================
-Presenters: Bamlak (Part 1: dashboard and time frames)
-            Andrew (Part 2: Logic Layer tab, Part 3: stretch features)
-(Change the names in demo2.py and the slides if you split the parts differently.)
+MERIDIAN INSIGHTS - CS 350 - FINAL SPRINT (the finished product)
+================================================================
+Presenters: Bamlak  (Part 1: data layer)
+            Andrew  (Part 2: logic layer)
+            Both    (Part 3: finished dashboard, Part 4: pitch scorecard and tests)
+(Change the names in demo_final.py and the slides if you split the parts differently.)
 
 WHAT IS IN THIS FOLDER
   START_DASHBOARD.bat            Double-click: starts the web app and opens it in the browser
-  RUN_SPRINT2_DEMO.bat           The scripted Sprint 2 demo (console + browser)
-  RUN_SPRINT2_DEMO_OFFLINE.bat   Same, but never tries the internet (use this in class if Wi-Fi is doubtful)
-  RUN_TESTS.bat                  All 117 unit tests (data, logic, presentation)
-  docs\                          Word documents: interface walkthrough, code walkthrough, short code description
+  RUN_FINAL_DEMO.bat             The scripted final demo (console + browser)
+  RUN_FINAL_DEMO_OFFLINE.bat     Same, but never tries the internet (use this in class if Wi-Fi is doubtful)
+  RUN_TESTS.bat                  All 121 unit tests (data, logic, presentation)
+  docs\                          Word documents (final walkthrough, Sprint 1 and 2 walkthroughs) and slides
   app.py, templates\             PRESENTATION layer (Flask dashboard)
   portfolio.py, rules.py,
   timeframes.py, rebalance.py,
   report.py, settings.py         LOGIC layer (pure pandas, no internet, no files)
   weekly_report.py               Writes the weekly HTML report(s) to reports\ (schedule it for automatic reports)
-  data.py, data\                 DATA layer (yfinance, cache, bundled real snapshot)
+  data.py, data\                 DATA layer (yfinance, cache, bundled real snapshot, saved portfolios)
   tests\                         pytest tests for all three layers
   runtime\, libs\                Portable Python 3.12 + libraries, so nothing needs installing
-  present.py, demo2.py           Console helpers and the scripted demo
+  present.py, demo_final.py      Console helpers and the scripted demo
 
 HOW TO RUN FROM A MEMORY STICK
-  1. Copy the whole Meridian_Sprint2 folder to the stick (about 130 MB).
-  2. On the classroom PC, open the folder and double-click RUN_SPRINT2_DEMO_OFFLINE.bat
+  1. Copy the whole Meridian_Final folder to the stick (about 130 MB).
+  2. On the classroom PC, open the folder and double-click RUN_FINAL_DEMO_OFFLINE.bat
      (or START_DASHBOARD.bat to just show the dashboard).
   3. The browser opens at http://127.0.0.1:5000 . If the port is busy the demo picks the next free one
      and prints the address.
   If the PC has Python installed, the launcher falls back to it (pip install -r requirements.txt).
 
-DEMO FLOW (about 12 minutes)
-  Part 1 - Bamlak
-    1.1 app.py imports: only flask + the other layers, no data library
-    1.2 Dashboard tab: banner, four cards, chart (hover!), holdings table
-    1.3 Time-frame buttons: 1M, 3M, MTD, YTD, 1Y, Since purchase
-    1.4 Custom dates, and what happens with a bad range (warning, no crash)
-  Part 2 - Andrew
-    2.1 Logic Layer tab: four sections, each labelled with its function
-    2.2 Returns and weights: page numbers equal portfolio.holding_metrics
-    2.3 Benchmark comparison (portfolio vs SPY, excess return)
-    2.4 Limit checks: NVDA fails the 25% rule -> red banner on the Dashboard tab
-  Part 3 - Andrew (stretch features; edits a temporary copy, your data is never changed)
-    3.1 Rebalancing suggestion: SELL 30 NVDA, BUY JPM / XOM / JNJ, all under 25%
-    3.2 Weekly summary report: list of weeks in the time frame, pick one, saved HTML file
-    3.3 Settings: impossible limit rejected, 35% limit saved
-    3.4 Several portfolios: create, view, delete
+DEMO FLOW (about 15 minutes; the demo edits a temporary copy, your real data is never changed)
+  Part 1 - Bamlak, data layer
+    1.1 Where prices come from (cache, live Yahoo, bundled snapshot) + six price-table checks
+    1.2 Saved portfolios: save, list, load, delete
+    1.3 Guard rails: unsafe ids, default portfolio cannot be deleted, bad report file names
+    1.4 Layer rule: which file imports what (logic files import no yfinance / Flask)
+  Part 2 - Andrew, logic layer
+    2.1 Settings validation: one good case, seven bad ones, each rejected with a clear message
+    2.2 Rebalancing: SELL 30 NVDA, BUY JPM / XOM / JNJ, $167 cash left; no trades at a 35% limit
+    2.3 Weekly report: 4 weeks in 1M, 13 in 3M, 52 in 1Y; the newest equals weekly_summary
+  Part 3 - Both, finished dashboard
+    3.1 Tab tour    3.2 Smoke test of every page and time frame    3.3 Choose a week and save the report
+    3.4 Settings: impossible limit rejected, 35% saved    3.5 A second portfolio
   Part 4 - Both
-    4.1 Smoke test: every page renders
-    4.2 All 117 tests pass
+    4.1 Pitch scorecard: promised vs delivered, checked live
+    4.2 All 121 tests pass    4.3 Coverage per file (needs: pip install pytest-cov)
   Keep the dashboard open for questions. Press Enter in the console to finish.
 
 NOTES
-  - Dashboard tabs: Dashboard, Logic Layer, Rebalance, Weekly Report, plus a Settings page and a
-    Portfolio drop-down in the header. Settings edits holdings, benchmark, purchase date and limit.
+  - Rehearse with:  RUN_FINAL_DEMO.bat --auto --no-browser   (no pauses)
+  - The pitch listed matplotlib for charts. The chart is an inline SVG drawn in the page instead
+    (hover values, no image files, one fewer dependency). Say so if asked.
   - With internet, prices come live from Yahoo Finance and are cached in data\cache.
     Without it, the bundled real snapshot (Oct 9, 2025 to Oct 9, 2026) is used. Numbers differ slightly when live.
-  - Rehearse with:  RUN_SPRINT2_DEMO.bat --auto --no-browser   (no pauses)
-  - The slides for the talk are published as a Claude artifact (link in the chat).

@@ -1,4 +1,4 @@
-# Meridian Insights (CS 350)
+# Meridian Insights (CS 350) - final version
 
 Portfolio tracking and performance dashboard: pulls prices, computes returns vs. SPY,
 and flags any holding over the 25% position limit.
@@ -19,13 +19,14 @@ cache/fallback behavior using a fake downloader.
     pip install -r requirements.txt
     python -m pytest          # unit tests
     python app.py             # http://127.0.0.1:5000
+    python demo_final.py      # scripted final demo (--offline, --auto, --no-browser)
     python data.py --refresh  # re-pull the real yfinance snapshot
 
 Sample holdings, benchmark, purchase date and limit live in `data/holdings.json`.
 `data/snapshot/` holds real yfinance prices (adjusted close) and company info as of 2026-10-09.
 
 ## Scope
-MVP (sprint 1), the Flask dashboard, the Logic Layer tab and the time-frame selector are done, and so are
+MVP (Sprint 1), the Flask dashboard, the Logic Layer tab and the time-frame selector are done, and so are
 all four stretch items:
 - Rebalancing suggestions: `rebalance.py`, shown on the Rebalance tab.
 - Weekly summary report: `report.py`, shown on the Weekly Report tab; `python weekly_report.py` writes HTML files to `reports/`.

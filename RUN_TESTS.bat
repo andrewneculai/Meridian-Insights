@@ -2,7 +2,7 @@
 setlocal
 set "PYTHONDONTWRITEBYTECODE=1"
 cd /d "%~dp0"
-title Meridian Insights - Sprint 2
+title Meridian Insights - Final
 set "PY=runtime\python.exe"
 %PY% -B -c "import pandas, flask, pytest" >nul 2>&1 && goto run
 set "PY=python"
